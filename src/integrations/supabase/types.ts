@@ -14,32 +14,73 @@ export type Database = {
   }
   public: {
     Tables: {
+      leads: {
+        Row: {
+          company: string
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          phone: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       notes: {
         Row: {
           content: string
           created_at: string
           id: string
-          title: string
-          updated_at: string
-          user_id: string
+          lead_id: string
         }
         Insert: {
           content?: string
           created_at?: string
           id?: string
-          title?: string
-          updated_at?: string
-          user_id: string
+          lead_id: string
         }
         Update: {
           content?: string
           created_at?: string
           id?: string
-          title?: string
-          updated_at?: string
-          user_id?: string
+          lead_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "notes_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
